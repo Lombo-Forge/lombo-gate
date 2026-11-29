@@ -11,7 +11,7 @@
 
 # LomboGate
 
-Approves small [Seerr](https://github.com/seerr-team/seerr) requests by itself and holds big ones for you. Nobody waits for you to approve one season, and twenty seasons do not start downloading without you.
+Approves small [Seerr](https://github.com/seerr-team/seerr) requests by itself and holds big TV requests for you (movies are not size-checked). Nobody waits for you to approve one season, and twenty seasons do not start downloading without you.
 
 > **Status: early.** Run against a real Seerr in dry run only, so it has never approved or held a real request. The rest is tested against fake Seerr and Sonarr servers (Sonarr 4's default quality sizes were checked on a real one). Keep it in dry-run mode until `plan` shows what you expect.
 
