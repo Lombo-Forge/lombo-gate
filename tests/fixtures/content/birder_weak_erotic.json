@@ -1,0 +1,84 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/1145758 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "Only the WEAK keyword 'erotic': never holds on its own.",
+ "kind": "movie",
+ "expect": "ok",
+ "details": {
+  "id": 1145758,
+  "title": "Birder",
+  "adult": false,
+  "genres": [
+   {
+    "id": 53,
+    "name": "Thriller"
+   },
+   {
+    "id": 18,
+    "name": "Drama"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 157096,
+    "name": "homoeroticism"
+   },
+   {
+    "id": 158718,
+    "name": "lgbt"
+   },
+   {
+    "id": 207767,
+    "name": "erotic thriller"
+   },
+   {
+    "id": 250606,
+    "name": "queer"
+   },
+   {
+    "id": 256466,
+    "name": "erotic"
+   },
+   {
+    "id": 258533,
+    "name": "gay theme"
+   },
+   {
+    "id": 323690,
+    "name": "gay sex"
+   }
+  ],
+  "popularity": 1.8638,
+  "voteCount": 9,
+  "posterPath": "/h3N0NwMV1GyxOrtSwABQDqqA74.jpg",
+  "runtime": 87,
+  "releaseDate": "2023-08-11",
+  "releases": {
+   "results": [
+    {
+     "iso_3166_1": "US",
+     "release_dates": [
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2023-08-11T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2024-06-25T00:00:00.000Z",
+       "type": 4
+      }
+     ]
+    }
+   ]
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

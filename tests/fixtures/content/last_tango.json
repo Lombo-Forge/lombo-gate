@@ -1,0 +1,144 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/1643 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "Original 1973 theatrical release NC-17: held (admin decides).",
+ "kind": "movie",
+ "expect": "hold",
+ "details": {
+  "id": 1643,
+  "title": "Last Tango in Paris",
+  "adult": false,
+  "genres": [
+   {
+    "id": 18,
+    "name": "Drama"
+   },
+   {
+    "id": 10749,
+    "name": "Romance"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 90,
+    "name": "paris, france"
+   },
+   {
+    "id": 4480,
+    "name": "businessman"
+   },
+   {
+    "id": 9673,
+    "name": "love"
+   },
+   {
+    "id": 10614,
+    "name": "tragedy"
+   },
+   {
+    "id": 14534,
+    "name": "relationship"
+   },
+   {
+    "id": 34094,
+    "name": "extramarital affair"
+   },
+   {
+    "id": 161034,
+    "name": "parisian"
+   },
+   {
+    "id": 201200,
+    "name": "clandestine"
+   }
+  ],
+  "popularity": 4.2291,
+  "voteCount": 1395,
+  "posterPath": "/dNgdUdNOWfHsZI3lDu6Epig7H2P.jpg",
+  "runtime": 129,
+  "releaseDate": "1972-12-15",
+  "releases": {
+   "results": [
+    {
+     "iso_3166_1": "US",
+     "release_dates": [
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "New York Film Festival",
+       "release_date": "1972-10-14T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "1973-02-01T00:00:00.000Z",
+       "type": 3
+      },
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "VHS",
+       "release_date": "1981-06-02T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "\"Uncut, Uncensored Version\" DVD",
+       "release_date": "1998-11-03T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "\"Uncut Version\" Blu-ray",
+       "release_date": "2011-02-15T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Distribpix 4K UHD Blu-ray",
+       "release_date": "2025-04-29T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Criterion LaserDisc",
+       "release_date": "1990-12-30T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "\"Uncut, Uncensored Version\" Deluxe Letter-Box Edition LaserDisc",
+       "release_date": "1992-07-15T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "TCM",
+       "release_date": "2024-04-10T00:00:00.000Z",
+       "type": 6
+      }
+     ]
+    }
+   ]
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

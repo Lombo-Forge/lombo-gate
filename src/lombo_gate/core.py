@@ -1,13 +1,16 @@
 """The decisions. Pure: no network, no disk, no clock, so tests need no fakes.
 
 approve  within both limits (and every non-4K movie)
-hold     over a limit, or the size cannot be estimated: left waiting, the admin is told once
+hold     over a limit, the size cannot be estimated, or a content rule holds it: left waiting, the admin is told once
 wait     left waiting and nothing said (4K, or a kind this app does not know)
+decline  a content rule declines it (content.py); an admin's own request is held instead
 """
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
+
+from .content import Verdict
 
 DEFAULT_RUNTIME_MIN = 40  # when Seerr knows no episode length
 
@@ -18,7 +21,7 @@ AUTO_APPROVE_BITS = 128 | 256 | 512  # all, movies, TV
 
 @dataclass(frozen=True)
 class Decision:
-    action: str  # "approve", "hold" or "wait"
+    action: str  # "approve", "hold", "wait" or "decline"
     reason: str
 
 
@@ -35,6 +38,34 @@ def screen(request: Mapping[str, Any]) -> Decision | None:
     if kind(request) == "movie":
         return Decision("approve", "movie")
     return None
+
+
+def is_admin(user: Mapping[str, Any] | None) -> bool:
+    try:
+        return bool(int((user or {}).get("permissions") or 0) & ADMIN)
+    except (TypeError, ValueError):
+        return False
+
+
+def apply_content(request: Mapping[str, Any], verdict: Verdict | None) -> Decision | None:
+    """A content verdict, as a decision. None: no content rule applies, judge the request as usual.
+    Decline comes before the 4K rule; a hold on a 4K request stays a silent wait, as every 4K request is."""
+    if verdict is None:
+        return None
+    if verdict.action == "decline" and not is_admin(request.get("requestedBy")):
+        return Decision("decline", verdict.reason)
+    if request.get("is4k"):
+        return Decision("wait", "4K requests are the admin's to approve")
+    return Decision("hold", "content check: " + verdict.reason)
+
+
+def paused(was: bool, free_gb: float, min_free_gb: float, margin_gb: float) -> bool:
+    """Pause approvals below `min_free_gb` free; resume only `margin_gb` above it, so it does not flap."""
+    if not was and free_gb < min_free_gb:
+        return True
+    if was and free_gb >= min_free_gb + margin_gb:
+        return False
+    return was
 
 
 def mb_per_min(definitions: Sequence[Mapping[str, Any]], quality: str, unlimited: float) -> float | None:
@@ -88,3 +119,7 @@ def auto_approvers(users: Sequence[Mapping[str, Any]]) -> list[str]:
 def alert_text(who: str, title: str, reason: str) -> str:
     # Names come from users: a zero-width space stops "@everyone" from pinging a chat.
     return f"{who} asked for {title}: {reason}. It is waiting in Seerr.".replace("@", "@​")
+
+
+def decline_text(who: str, title: str, reason: str) -> str:
+    return f"Declined {who}'s request for {title}: {reason}.".replace("@", "@​")

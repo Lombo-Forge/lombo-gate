@@ -8,6 +8,8 @@ import math
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
+from .content import Blocks, lower_set
+
 PREFIX = "LOMBO_GATE_"
 
 
@@ -29,6 +31,12 @@ class Config:
     dry_run: bool
     interval_seconds: int
     state_file: str
+    content_rules: bool
+    cert_country: str
+    blocks: Blocks
+    space_path: str | None
+    min_free_gb: float
+    resume_margin_gb: float
 
 
 def _truthy(value: str, name: str) -> bool:
@@ -66,6 +74,17 @@ def from_env(env: dict[str, str]) -> Config:
             raise ConfigError(f"{PREFIX}{name} must be at least {least:g}")
         return value
 
+    def words(name: str) -> frozenset[str]:
+        return lower_set(get(name).split(","))
+
+    country = get("CERT_COUNTRY", "US").upper()
+    if len(country) != 2 or not country.isalpha():
+        raise ConfigError(f"{PREFIX}CERT_COUNTRY must be a two-letter country code such as US (got {country!r})")
+    space_path = get("SPACE_PATH") or None
+    min_free_gb = number("MIN_FREE_GB", "0", 0)
+    if space_path and not min_free_gb:
+        raise ConfigError(f"{PREFIX}MIN_FREE_GB must be set (above 0) when {PREFIX}SPACE_PATH is")
+
     webhook = get("WEBHOOK_URL") or None
     if webhook and urlparse(webhook).scheme not in {"http", "https"}:
         raise ConfigError(f"{PREFIX}WEBHOOK_URL must start with http:// or https:// (or be empty)")
@@ -84,4 +103,10 @@ def from_env(env: dict[str, str]) -> Config:
         dry_run=_truthy(get("DRY_RUN", "true"), "DRY_RUN"),
         interval_seconds=int(number("INTERVAL_SECONDS", "60", 10)),
         state_file=get("STATE_FILE", "/data/state.json"),
+        content_rules=_truthy(get("CONTENT_RULES", "true"), "CONTENT_RULES"),
+        cert_country=country,
+        blocks=Blocks(words("BLOCK_TV_NAMES"), words("BLOCK_TV_EXACT"), words("BLOCK_TV_GENRES")),
+        space_path=space_path,
+        min_free_gb=min_free_gb,
+        resume_margin_gb=number("RESUME_MARGIN_GB", "50", 0),
     )

@@ -1,0 +1,217 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/176 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "Saw: original R (2004); a 2024 unrated re-release is NC-17. Not held.",
+ "kind": "movie",
+ "expect": "ok",
+ "details": {
+  "id": 176,
+  "title": "Saw",
+  "adult": false,
+  "genres": [
+   {
+    "id": 27,
+    "name": "Horror"
+   },
+   {
+    "id": 9648,
+    "name": "Mystery"
+   },
+   {
+    "id": 80,
+    "name": "Crime"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 4426,
+    "name": "sadism"
+   },
+   {
+    "id": 1366,
+    "name": "shotgun"
+   },
+   {
+    "id": 703,
+    "name": "detective"
+   },
+   {
+    "id": 9856,
+    "name": "flashback"
+   },
+   {
+    "id": 11612,
+    "name": "hospital"
+   },
+   {
+    "id": 13005,
+    "name": "doctor"
+   },
+   {
+    "id": 13006,
+    "name": "torture"
+   },
+   {
+    "id": 13125,
+    "name": "sadist"
+   },
+   {
+    "id": 50009,
+    "name": "survival horror"
+   },
+   {
+    "id": 157367,
+    "name": "chained"
+   },
+   {
+    "id": 157375,
+    "name": "bludgeoning"
+   },
+   {
+    "id": 157376,
+    "name": "death match"
+   },
+   {
+    "id": 163841,
+    "name": "booby trap"
+   },
+   {
+    "id": 168481,
+    "name": "disguised voice"
+   },
+   {
+    "id": 184312,
+    "name": "mind game"
+   },
+   {
+    "id": 262404,
+    "name": "extreme violence"
+   },
+   {
+    "id": 295702,
+    "name": "death game"
+   },
+   {
+    "id": 325546,
+    "name": "sadistic horror"
+   },
+   {
+    "id": 384154,
+    "name": "splatter horror"
+   },
+   {
+    "id": 384156,
+    "name": "blood and gore"
+   }
+  ],
+  "popularity": 12.8788,
+  "voteCount": 10482,
+  "posterPath": "/rLNSOudrayDBo1uqXjrhxcjODIC.jpg",
+  "runtime": 103,
+  "releaseDate": "2004-10-01",
+  "releases": {
+   "results": [
+    {
+     "iso_3166_1": "CA",
+     "release_dates": [
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Toronto International Film Festival",
+       "release_date": "2004-09-18T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "18A",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2004-10-29T00:00:00.000Z",
+       "type": 3
+      }
+     ]
+    },
+    {
+     "iso_3166_1": "US",
+     "release_dates": [
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Sundance Film Festival",
+       "release_date": "2004-01-19T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Austin Film Festival",
+       "release_date": "2004-10-14T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Sundance Film Festival",
+       "release_date": "2026-01-29T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2004-10-29T00:00:00.000Z",
+       "type": 3
+      },
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "10th Anniversary Re-release",
+       "release_date": "2014-10-31T00:00:00.000Z",
+       "type": 3
+      },
+      {
+       "certification": "NC-17",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "20th Anniversary Unrated Version Re-release",
+       "release_date": "2024-10-20T00:00:00.000Z",
+       "type": 3
+      },
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "DVD",
+       "release_date": "2005-02-15T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NR",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Blu-ray",
+       "release_date": "2006-06-27T00:00:00.000Z",
+       "type": 5
+      },
+      {
+       "certification": "NR",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "4K UHD",
+       "release_date": "2021-05-11T00:00:00.000Z",
+       "type": 5
+      }
+     ]
+    }
+   ]
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

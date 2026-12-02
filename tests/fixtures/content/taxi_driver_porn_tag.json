@@ -1,0 +1,196 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/103 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "Mainstream classic tagged 'pornography' (one keyword, huge vote count): not held.",
+ "kind": "movie",
+ "expect": "ok",
+ "details": {
+  "id": 103,
+  "title": "Taxi Driver",
+  "adult": false,
+  "genres": [
+   {
+    "id": 80,
+    "name": "Crime"
+   },
+   {
+    "id": 18,
+    "name": "Drama"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 2231,
+    "name": "drug dealer"
+   },
+   {
+    "id": 422,
+    "name": "vietnam veteran"
+   },
+   {
+    "id": 242,
+    "name": "new york city"
+   },
+   {
+    "id": 444,
+    "name": "taxi"
+   },
+   {
+    "id": 445,
+    "name": "pornography"
+   },
+   {
+    "id": 1523,
+    "name": "obsession"
+   },
+   {
+    "id": 1749,
+    "name": "taxi driver"
+   },
+   {
+    "id": 1228,
+    "name": "1970s"
+   },
+   {
+    "id": 1667,
+    "name": "pimp"
+   },
+   {
+    "id": 5446,
+    "name": "observer"
+   },
+   {
+    "id": 6112,
+    "name": "firearm"
+   },
+   {
+    "id": 6083,
+    "name": "politician"
+   },
+   {
+    "id": 7368,
+    "name": "alienation"
+   },
+   {
+    "id": 7151,
+    "name": "junk food"
+   },
+   {
+    "id": 9622,
+    "name": "misanthrophy"
+   },
+   {
+    "id": 7002,
+    "name": "vigilante"
+   },
+   {
+    "id": 18075,
+    "name": "political campaign"
+   },
+   {
+    "id": 33424,
+    "name": "cynical"
+   },
+   {
+    "id": 33625,
+    "name": "illegal prostitution"
+   },
+   {
+    "id": 161728,
+    "name": "urban decay"
+   },
+   {
+    "id": 164186,
+    "name": "character study"
+   },
+   {
+    "id": 167104,
+    "name": "loner"
+   },
+   {
+    "id": 168346,
+    "name": "manhattan, new york city"
+   },
+   {
+    "id": 197056,
+    "name": "meditative"
+   },
+   {
+    "id": 207268,
+    "name": "neo-noir"
+   },
+   {
+    "id": 225582,
+    "name": "child prostitution"
+   },
+   {
+    "id": 239797,
+    "name": "complex"
+   },
+   {
+    "id": 252192,
+    "name": "new hollywood"
+   },
+   {
+    "id": 261264,
+    "name": "dreary"
+   },
+   {
+    "id": 266753,
+    "name": "cautionary"
+   },
+   {
+    "id": 270831,
+    "name": "drives"
+   },
+   {
+    "id": 293649,
+    "name": "provocative"
+   },
+   {
+    "id": 325766,
+    "name": "antagonistic"
+   },
+   {
+    "id": 325773,
+    "name": "audacious"
+   },
+   {
+    "id": 325780,
+    "name": "callous"
+   }
+  ],
+  "popularity": 18.5746,
+  "voteCount": 13996,
+  "posterPath": "/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+  "runtime": 114,
+  "releaseDate": "1976-02-09",
+  "releases": {
+   "results": [
+    {
+     "iso_3166_1": "US",
+     "release_dates": [
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "New York City, New York",
+       "release_date": "1976-02-08T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "R",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "1976-02-09T00:00:00.000Z",
+       "type": 3
+      }
+     ]
+    }
+   ]
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

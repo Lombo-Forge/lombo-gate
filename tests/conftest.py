@@ -7,6 +7,8 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
+GOOD = {"posterPath": "/p.jpg", "runtime": 100, "releaseDate": "2001-01-01", "popularity": 20, "voteCount": 900}
+
 
 def tv(rid, seasons, who="Sam", is4k=False):
     return {
@@ -31,6 +33,8 @@ class Fake:
             "seasons": [{"seasonNumber": n, "episodeCount": 22} for n in range(11)],
             "episodeRunTime": [42],
         }
+        # Seerr's movie details by TMDB id; a clean, well-known film unless a test says otherwise.
+        self.movies: dict[int, dict] = {}
         self.definitions = [{"quality": {"name": "WEBDL-1080p"}, "preferredSize": 60, "maxSize": 100}]
         self.redirect = False
         self.hook_status = 204
@@ -63,6 +67,9 @@ class Fake:
                     return self._reply(200, {"defaultPermissions": outer.default_permissions})
                 if url.path == "/api/v1/tv/1":
                     return self._reply(200, outer.show)
+                if url.path.startswith("/api/v1/movie/"):
+                    tmdb = int(url.path.rsplit("/", 1)[1])
+                    return self._reply(200, outer.movies.get(tmdb, {"title": f"Film {tmdb}", **GOOD}))
                 if url.path == "/api/v3/qualitydefinition":
                     return self._reply(200, outer.definitions)
                 return self._reply(404)

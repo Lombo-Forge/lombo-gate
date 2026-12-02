@@ -1,0 +1,165 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/1391 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "R-era arthouse; NR only, no adult tag.",
+ "kind": "movie",
+ "expect": "ok",
+ "details": {
+  "id": 1391,
+  "title": "Y Tu Mamá También",
+  "adult": false,
+  "genres": [
+   {
+    "id": 18,
+    "name": "Drama"
+   },
+   {
+    "id": 10749,
+    "name": "Romance"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 6054,
+    "name": "friendship"
+   },
+   {
+    "id": 704,
+    "name": "adolescence"
+   },
+   {
+    "id": 966,
+    "name": "beach"
+   },
+   {
+    "id": 534,
+    "name": "mexico"
+   },
+   {
+    "id": 2426,
+    "name": "group sex"
+   },
+   {
+    "id": 3230,
+    "name": "male friendship"
+   },
+   {
+    "id": 7312,
+    "name": "road trip"
+   },
+   {
+    "id": 10683,
+    "name": "coming of age"
+   },
+   {
+    "id": 9935,
+    "name": "travel"
+   },
+   {
+    "id": 156076,
+    "name": "human relationship"
+   },
+   {
+    "id": 209987,
+    "name": "new mexican cinema"
+   },
+   {
+    "id": 213040,
+    "name": "self reflection"
+   },
+   {
+    "id": 230967,
+    "name": "self-reflexive"
+   },
+   {
+    "id": 240484,
+    "name": "roadtrip"
+   },
+   {
+    "id": 251165,
+    "name": "sexual discovery"
+   },
+   {
+    "id": 293016,
+    "name": "melodrama"
+   }
+  ],
+  "popularity": 6.8788,
+  "voteCount": 1870,
+  "posterPath": "/aj3rqjab8jfc2fWmcS3H3c5qbur.jpg",
+  "runtime": 106,
+  "releaseDate": "2001-06-08",
+  "releases": {
+   "results": [
+    {
+     "iso_3166_1": "CA",
+     "release_dates": [
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Toronto International Film Festival",
+       "release_date": "2001-09-11T00:00:00.000Z",
+       "type": 1
+      }
+     ]
+    },
+    {
+     "iso_3166_1": "US",
+     "release_dates": [
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "New York Film Festival",
+       "release_date": "2001-10-06T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Chicago International Film Festival",
+       "release_date": "2001-10-16T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Wisconsin Film Festival",
+       "release_date": "2002-04-06T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Deep Ellum Film Festival",
+       "release_date": "2003-10-26T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "RiverRun International Film Festival",
+       "release_date": "2010-04-20T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "NR",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2002-03-15T00:00:00.000Z",
+       "type": 2
+      }
+     ]
+    }
+   ]
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

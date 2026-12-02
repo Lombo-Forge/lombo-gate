@@ -1,0 +1,145 @@
+{
+ "source": "synthetic",
+ "note": "TMDB adult flag set (no real adult-flagged title surfaced through Seerr's search or discover in the run).",
+ "kind": "movie",
+ "expect": "decline",
+ "details": {
+  "id": 27205,
+  "title": "Inception",
+  "adult": true,
+  "genres": [
+   {
+    "id": 28,
+    "name": "Action"
+   },
+   {
+    "id": 878,
+    "name": "Science Fiction"
+   },
+   {
+    "id": 80,
+    "name": "Crime"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 10364,
+    "name": "mission"
+   },
+   {
+    "id": 1566,
+    "name": "dreams"
+   },
+   {
+    "id": 1930,
+    "name": "kidnapping"
+   },
+   {
+    "id": 470,
+    "name": "spy"
+   },
+   {
+    "id": 1501,
+    "name": "allegory"
+   },
+   {
+    "id": 6258,
+    "name": "intellectual"
+   },
+   {
+    "id": 2887,
+    "name": "manipulation"
+   },
+   {
+    "id": 10051,
+    "name": "heist"
+   },
+   {
+    "id": 10937,
+    "name": "memory"
+   },
+   {
+    "id": 186789,
+    "name": "dream world"
+   },
+   {
+    "id": 234868,
+    "name": "subconscious"
+   },
+   {
+    "id": 315323,
+    "name": "incredulous"
+   },
+   {
+    "id": 333185,
+    "name": "high concept"
+   },
+   {
+    "id": 346773,
+    "name": "dream"
+   }
+  ],
+  "popularity": 45.2889,
+  "voteCount": 40690,
+  "posterPath": "/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
+  "runtime": 148,
+  "releaseDate": "2010-07-15",
+  "releases": {
+   "results": [
+    {
+     "iso_3166_1": "CA",
+     "release_dates": [
+      {
+       "certification": "14A",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2010-07-16T00:00:00.000Z",
+       "type": 3
+      }
+     ]
+    },
+    {
+     "iso_3166_1": "US",
+     "release_dates": [
+      {
+       "certification": "",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Hollywood, California",
+       "release_date": "2010-07-13T00:00:00.000Z",
+       "type": 1
+      },
+      {
+       "certification": "PG-13",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "",
+       "release_date": "2010-07-16T00:00:00.000Z",
+       "type": 3
+      },
+      {
+       "certification": "PG-13",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Re-release",
+       "release_date": "2020-08-21T00:00:00.000Z",
+       "type": 3
+      },
+      {
+       "certification": "PG-13",
+       "descriptors": [],
+       "iso_639_1": "",
+       "note": "Blu-ray / DVD",
+       "release_date": "2010-12-07T00:00:00.000Z",
+       "type": 5
+      }
+     ]
+    }
+   ]
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

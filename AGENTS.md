@@ -5,7 +5,8 @@ Notes for an AI coding agent (or a person) working in this repo. `CLAUDE.md` pul
 
 ## What this is
 
-LomboGate approves small Seerr requests by itself and holds big ones for the admin. It is a small Python 3.12 program, standard library only (add a
+LomboGate approves small Seerr requests by itself, holds big or questionable ones for the admin, declines adult ones, and approves
+nothing while the media disk is low. It is a small Python 3.12 program, standard library only (add a
 dependency only when it clearly earns its place).
 
 Rules and design are in `docs/architecture.md`.
@@ -15,6 +16,7 @@ Rules and design are in `docs/architecture.md`.
 | Path | What |
 |---|---|
 | `src/lombo_gate/core.py` | The decisions. Pure functions: no network, disk or clock. Change the rules here. |
+| `src/lombo_gate/content.py` | Content rules (decline, hold). Pure, like `core.py`; the keyword lists and thresholds live here. |
 | `src/lombo_gate/api.py` | The Seerr and Sonarr calls. Add calls here. |
 | `src/lombo_gate/state.py` | Which held requests were already announced. |
 | `src/lombo_gate/cli.py` | `doctor`, `plan`, `run`. The only place that does I/O and prints. |
