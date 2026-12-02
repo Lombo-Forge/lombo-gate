@@ -95,8 +95,9 @@ held the one show of 6 seasons over the limit of 5). It has never approved or he
 - Approving and holding for real on a server in use.
 - 4K requests and Seerr versions other than 3.5.1.
 - The content rules and the low-space pause (added in 0.2.0) are tested against the fake servers, with trimmed real
-  Seerr title details as fixtures; the same rules decided requests for months in the private app they come from. Declining
-  through Seerr (`POST /api/v1/request/{id}/decline`) has not been run against a throwaway Seerr.
+  Seerr title details as fixtures; the same rules decide requests on a server in use, in the app they come from. Declining
+  (`POST /api/v1/request/{id}/decline`, no body) is the call that app makes on a server in use; this app has not made it
+  against a throwaway Seerr.
 
 ## FAQ
 
