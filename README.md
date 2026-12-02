@@ -28,6 +28,7 @@ left waiting request 43 (Kim, TMDB 603): 4K requests are the admin's to approve
 - [Install in a minute](#install-in-a-minute)
 - [Commands](#commands)
 - [Settings](#settings)
+- [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
 - [Contributing and licence](#contributing-and-licence)
 
@@ -71,6 +72,15 @@ The size is a rough guess: episodes x episode length x the preferred size per mi
 ## Settings
 
 Everything is an environment variable, listed with defaults in [.env.example](.env.example).
+
+## What is not verified
+
+On a throwaway Seerr 3.5.1 with real Sonarr and Radarr it approved and held requests as designed. On the server in use it
+has only run in dry run: for 10 requests its answer matched what happened (it would approve each one that was approved, and it
+held the one show of 6 seasons over the limit of 5). It has never approved or held a request on a real server.
+
+- Approving and holding for real on a server in use.
+- 4K requests and Seerr versions other than 3.5.1.
 
 ## FAQ
 
