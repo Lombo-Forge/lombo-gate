@@ -90,9 +90,10 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 
 On a throwaway Seerr 3.5.1 with real Sonarr and Radarr it approved and held requests as designed. On the server in use it
 has only run in dry run: for 10 requests its answer matched what happened (it would approve each one that was approved, and it
-held the one show of 6 seasons over the limit of 5). It has never approved or held a request on a real server.
+held the one show of 6 seasons over the limit of 5). Since 2026-12-01 it runs there for real (0.2.0, not dry run), but it
+has not yet decided a request there.
 
-- Approving and holding for real on a server in use.
+- Approving, holding and declining for real on a server in use.
 - 4K requests and Seerr versions other than 3.5.1.
 - The content rules and the low-space pause (added in 0.2.0) are tested against the fake servers, with trimmed real
   Seerr title details as fixtures; the same rules decide requests on a server in use, in the app they come from. Declining
