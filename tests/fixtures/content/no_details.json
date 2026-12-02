@@ -1,0 +1,9 @@
+{
+ "source": "synthetic",
+ "note": "Nothing on TMDB but a title: no details at all, held.",
+ "kind": "movie",
+ "expect": "hold",
+ "details": {
+  "title": "x"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/1202285 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "Obscure title whose only tag is 'pornography': explicit keyword on a title under the vote threshold.",
+ "kind": "movie",
+ "expect": "hold",
+ "details": {
+  "id": 1202285,
+  "title": "Porn",
+  "adult": false,
+  "genres": [
+   {
+    "id": 99,
+    "name": "Documentary"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 445,
+    "name": "pornography"
+   },
+   {
+    "id": 3679,
+    "name": "society"
+   },
+   {
+    "id": 6782,
+    "name": "addiction"
+   },
+   {
+    "id": 18321,
+    "name": "porn industry"
+   },
+   {
+    "id": 267122,
+    "name": "sex"
+   }
+  ],
+  "popularity": 1.6733,
+  "voteCount": 9,
+  "posterPath": "/rbzySQcXmTvWOaaJAsFDlCjW8eG.jpg",
+  "runtime": 0,
+  "releaseDate": "2023-05-16",
+  "releases": {
+   "results": []
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

@@ -43,8 +43,21 @@ Every round (each minute by default) it looks at the requests waiting in Seerr:
 | TV whose size cannot be estimated | Left waiting; you get one alert |
 | Movie | Approved (movies are not size-checked) |
 | Anything 4K | Left waiting |
+| A title TMDB marks adult, or a TV show on your block lists | Declined in Seerr; you get one alert (an admin's own request is held instead) |
+| An NC-17 / X / XXX rating, an explicit TMDB keyword, or junk metadata | Left waiting; you get one alert |
+| Anything, while the media disk has less than `MIN_FREE_GB` free | Left waiting; one alert when the pause starts and one when it ends |
 
-You approve or decline held requests in Seerr as usual. It **never** declines or deletes anything, and it **does not look at what a title is about**: ratings and content are not checked.
+You approve or decline held requests in Seerr as usual. It never deletes anything.
+
+**Content rules** (`CONTENT_RULES`, on by default) read each title's details from Seerr. A hold needs a strong signal
+(a rating above, an explicit keyword, no details at all) or two weak ones (a mild keyword, junk metadata, an almost unknown
+title), so mainstream films pass. The keyword lists and thresholds are in `src/lombo_gate/content.py`. The TV block lists
+(`BLOCK_TV_NAMES`, `BLOCK_TV_EXACT`, `BLOCK_TV_GENRES`) are empty unless you set them, for example to decline recurring
+wrestling, daily game shows or news.
+
+**Low-space pause** (off unless `SPACE_PATH` is set): mount the disk your media lands on read-only and point
+`SPACE_PATH` at it. Below `MIN_FREE_GB` free nothing is approved or declined; approvals start again `RESUME_MARGIN_GB`
+above it, so they do not switch on and off. Downloads already running are not touched.
 
 The size is a rough guess: episodes x episode length x the preferred size per minute that Sonarr holds for one quality (or `MB_PER_MIN`, 60, if Sonarr sets none). It does not know which quality profile a request will use. An announced season with no episodes yet counts as nothing.
 
@@ -81,6 +94,9 @@ held the one show of 6 seasons over the limit of 5). It has never approved or he
 
 - Approving and holding for real on a server in use.
 - 4K requests and Seerr versions other than 3.5.1.
+- The content rules and the low-space pause (added in 0.2.0) are tested against the fake servers, with trimmed real
+  Seerr title details as fixtures; the same rules decided requests for months in the private app they come from. Declining
+  through Seerr (`POST /api/v1/request/{id}/decline`) has not been run against a throwaway Seerr.
 
 ## FAQ
 
@@ -88,7 +104,8 @@ held the one show of 6 seasons over the limit of 5). It has never approved or he
 
 **Which key does it need?** Seerr's API key, which has full control of Seerr. Keep `.env` private.
 
-**Can it approve something I would not want?** Yes: anything within the limits, and every non-4K movie.
+**Can it approve something I would not want?** Yes: anything within the limits that the content rules pass, and
+every non-4K movie they pass. The rules catch what TMDB tags; a title with no tags and an ordinary rating passes.
 
 ## Contributing and licence
 

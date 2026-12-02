@@ -1,0 +1,31 @@
+{
+ "source": "synthetic",
+ "note": "Synthetic: unrated TV with ONE adult tag ('nudity'): not held on one signal.",
+ "kind": "tv",
+ "expect": "ok",
+ "details": {
+  "id": 1,
+  "name": "Synthetic unrated show",
+  "firstAirDate": "2010-01-01",
+  "episodeRunTime": [
+   40
+  ],
+  "posterPath": "/p.jpg",
+  "popularity": 20,
+  "voteCount": 900,
+  "keywords": [
+   {
+    "id": 5,
+    "name": "nudity"
+   }
+  ],
+  "contentRatings": {
+   "results": [
+    {
+     "iso_3166_1": "US",
+     "rating": "NR"
+    }
+   ]
+  }
+ }
+}

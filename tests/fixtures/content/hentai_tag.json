@@ -1,0 +1,38 @@
+{
+ "source": "Seerr 3.5.1 /api/v1/movie/233071 (TMDB via Seerr), trimmed to the fields the rules read",
+ "note": "'hentai' keyword on an obscure title.",
+ "kind": "movie",
+ "expect": "hold",
+ "details": {
+  "id": 233071,
+  "title": "Hentai",
+  "adult": false,
+  "genres": [
+   {
+    "id": 18,
+    "name": "Drama"
+   },
+   {
+    "id": 80,
+    "name": "Crime"
+   }
+  ],
+  "keywords": [
+   {
+    "id": 198385,
+    "name": "hentai"
+   }
+  ],
+  "popularity": 0.5735,
+  "voteCount": 3,
+  "posterPath": "/ir8HvM7Nb4czuFDXGQXDNwkpOrz.jpg",
+  "runtime": 81,
+  "releaseDate": "1965-03-01",
+  "releases": {
+   "results": []
+  },
+  "contentRatings": {
+   "results": []
+  }
+ }
+}

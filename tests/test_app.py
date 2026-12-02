@@ -91,7 +91,9 @@ def test_config_defaults_are_safe(env):
 def test_env_example_lists_exactly_the_settings():
     root = Path(__file__).parent.parent
     listed = set(re.findall(r"^LOMBO_GATE_(\w+)=", (root / ".env.example").read_text(), re.M))
-    read = set(re.findall(r'(?:get|url|key|number)\("([A-Z_]+)"', (root / "src/lombo_gate/config.py").read_text()))
+    read = set(
+        re.findall(r'(?:get|url|key|number|words)\("([A-Z_]+)"', (root / "src/lombo_gate/config.py").read_text())
+    )
     assert listed == read
 
 

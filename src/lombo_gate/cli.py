@@ -2,18 +2,20 @@
 
 lombo-gate doctor        check the settings, Seerr and Sonarr; exit 1 on any failure
 lombo-gate plan          show what would happen to each waiting request; changes nothing, ever
-lombo-gate run [--loop]  do it (approves and alerts only when DRY_RUN=false); --loop repeats
+lombo-gate run [--loop]  do it (approves, declines and alerts only when DRY_RUN=false); --loop repeats
 """
 
 import argparse
 import os
+import shutil
 import sys
 import time
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import __version__, api, core, notify, state
+from . import __version__, api, content, core, notify, state
 from .api import Api, ApiError
 from .config import Config, ConfigError, from_env
 
@@ -30,23 +32,58 @@ def _rate(cfg: Config, sonarr: Api) -> float:
 
 
 def _decide(cfg: Config, seerr: Api, sonarr: Api, request: dict[str, Any]) -> tuple[core.Decision, str]:
-    """(decision, title). The title is only looked up for TV; it is only used in alerts."""
-    quick = core.screen(request)
-    media = request.get("media") or {}
-    if quick:
-        return quick, f"TMDB {media.get('tmdbId')}"
-    show = seerr.get(f"/api/v1/tv/{int(media['tmdbId'])}")
-    decision = core.judge_tv(request, show, _rate(cfg, sonarr), cfg.max_seasons, cfg.max_gb)
-    return decision, str(show.get("name") or f"TMDB {media['tmdbId']}")
+    """(decision, title). Seerr's title details are read for TV, and for movies too while the content rules are on."""
+    kind, media = core.kind(request), request.get("media") or {}
+    details = None
+    if kind == "tv" or (kind == "movie" and cfg.content_rules):
+        details = seerr.get(f"/api/v1/{kind}/{int(media['tmdbId'])}")
+    title = str((details or {}).get("name") or (details or {}).get("title") or f"TMDB {media.get('tmdbId')}")
+    verdict = None
+    if cfg.content_rules and details is not None:
+        meta = content.extract(details, kind, cfg.cert_country)
+        verdict = content.judge(meta, cfg.blocks, date.today().isoformat())
+    decision = core.apply_content(request, verdict) or core.screen(request)
+    if decision is None:  # a TV request: check its size
+        decision = core.judge_tv(request, details or {}, _rate(cfg, sonarr), cfg.max_seasons, cfg.max_gb)
+    return decision, title
+
+
+def _free_gb(path: str) -> float:
+    return shutil.disk_usage(path).free / 1024**3
+
+
+def _space(cfg: Config, change: bool, told: set[int]) -> bool:
+    """True while approvals are paused for low disk space. A path that cannot be read raises, so the round fails and
+    nothing is approved."""
+    was = state.paused(cfg.state_file)
+    if not cfg.space_path:
+        return False
+    free = _free_gb(cfg.space_path)
+    now = core.paused(was, free, cfg.min_free_gb, cfg.resume_margin_gb)
+    if now:
+        limit = f"{cfg.min_free_gb:g} GB"
+        print(f"Approvals paused: {free:,.0f} GB free at {cfg.space_path} (limit {limit}); every request waits.")
+    if change and now != was:
+        state.save(cfg.state_file, told, now)  # first: a failed alert must not undo the pause
+        if cfg.webhook_url:
+            text = (
+                f"Disk space is low ({free:,.0f} GB free, limit {cfg.min_free_gb:g} GB): requests now wait in Seerr."
+                if now
+                else f"Disk space is back to {free:,.0f} GB free: requests are approved again."
+            )
+            notify.send(cfg.webhook_url, text)
+    return now
 
 
 def run_once(cfg: Config, change: bool) -> int:
     """One round. change=False (plan, or dry run) approves, alerts and writes nothing. Returns failures."""
     seerr, sonarr = _apis(cfg)
+    told = state.load(cfg.state_file)
+    if _space(cfg, change, told):
+        return 0
     waiting = api.pending_requests(seerr)
     if not waiting:
         print("No requests are waiting.")
-    told = state.load(cfg.state_file)
     still_held = told & {r.get("id") for r in waiting}
     failures = 0
     for r in waiting:
@@ -59,6 +96,13 @@ def run_once(cfg: Config, change: bool) -> int:
                     seerr.post(f"/api/v1/request/{int(r['id'])}/approve")
                 print(f"{'approved' if change else 'would approve'} {label}")
                 continue
+            if decision.action == "decline":
+                if change:
+                    seerr.post(f"/api/v1/request/{int(r['id'])}/decline")
+                    if cfg.webhook_url:
+                        notify.send(cfg.webhook_url, core.decline_text(who, title, decision.reason))
+                print(f"{'declined' if change else 'would decline'} {label}")
+                continue
             print(f"{'left waiting' if decision.action == 'wait' else 'holding'} {label}")
             if decision.action == "hold" and change and cfg.webhook_url and r["id"] not in told:
                 notify.send(cfg.webhook_url, core.alert_text(who, title, decision.reason))
@@ -67,7 +111,7 @@ def run_once(cfg: Config, change: bool) -> int:
             failures += 1
             print(f"[FAIL] request {r.get('id')} left waiting: {type(e).__name__}: {e}", file=sys.stderr)
     if change and still_held != told:
-        state.save(cfg.state_file, still_held)
+        state.save(cfg.state_file, still_held, False)
     return failures
 
 
@@ -104,9 +148,25 @@ def doctor(cfg: Config) -> int:
     if not cfg.dry_run and not os.access(Path(cfg.state_file).parent, os.W_OK):
         print(f"[FAIL] state: cannot write next to {cfg.state_file}; mount a volume there")
         ok = False
+    if cfg.space_path:
+        try:
+            print(
+                f"[ ok ] disk space: {_free_gb(cfg.space_path):,.0f} GB free at {cfg.space_path} "
+                f"(pause below {cfg.min_free_gb:g} GB)"
+            )
+        except OSError as e:
+            print(f"[FAIL] disk space: cannot read {cfg.space_path}: {e}")
+            ok = False
+    else:
+        print("[ ok ] disk space: not checked (LOMBO_GATE_SPACE_PATH is empty)")
+    rules = "on" if cfg.content_rules else "off"
+    print(
+        f"[ ok ] content rules: {rules}, ratings for {cfg.cert_country}, "
+        f"{len(cfg.blocks.names) + len(cfg.blocks.exact) + len(cfg.blocks.genres)} TV block entries"
+    )
     print(f"[ ok ] limits: {cfg.max_seasons} seasons, {cfg.max_gb:g} GB")
     print(f"[ ok ] webhook: {'set' if cfg.webhook_url else 'not set (alerts are skipped)'}")
-    print(f"[ ok ] mode: {'dry run (nothing is approved)' if cfg.dry_run else 'LIVE'}")
+    print(f"[ ok ] mode: {'dry run (nothing is approved or declined)' if cfg.dry_run else 'LIVE'}")
     return 0 if ok else 1
 
 

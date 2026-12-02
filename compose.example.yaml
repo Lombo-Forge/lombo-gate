@@ -9,6 +9,8 @@ services:
     read_only: true
     volumes:
       - lombo-gate-data:/data
+      # For LOMBO_GATE_SPACE_PATH=/media (the low-space pause), mount the disk your media lands on:
+      # - /mnt/media:/media:ro
     mem_limit: 128m
     # If Seerr and Sonarr are in another compose project, join its network:
     # networks: [media]
