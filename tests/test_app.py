@@ -201,3 +201,11 @@ def test_a_held_request_is_logged_once_while_it_stays_held(env, fake, capsys):
     for _ in range(3):
         assert main(["run"], {**env, **LIVE, "LOMBO_GATE_WEBHOOK_URL": ""}) == 0
     assert capsys.readouterr().out.count("holding request 2") == 1
+
+
+def test_a_4k_request_is_logged_once_while_it_waits(env, fake, capsys):
+    fake.pending = [tv(3, [1], is4k=True)]
+    for _ in range(3):
+        assert main(["run"], {**env, **LIVE}) == 0
+    assert capsys.readouterr().out.count("left waiting request 3") == 1
+    assert fake.posts() == []  # waiting sends no alert
