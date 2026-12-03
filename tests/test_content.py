@@ -247,9 +247,10 @@ def test_low_space_pauses_everything_and_resumes_with_margin(env, fake, monkeypa
     assert main(["run"], space) == 0
     assert fake.posts() == ["/hook"]  # paused: one alert, nothing approved or declined
     assert "Approvals paused" in capsys.readouterr().out
-    free["gb"] = 280  # above the limit but under the margin: still paused, no new alert
+    free["gb"] = 280  # above the limit but under the margin: still paused, no new alert or log line
     assert main(["run"], space) == 0
     assert fake.posts() == ["/hook"]
+    assert "Approvals paused" not in capsys.readouterr().out
     free["gb"] = 300
     assert main(["run"], space) == 0
     assert fake.posts() == ["/hook", "/hook", "/api/v1/request/1/approve", "/api/v1/request/2/decline", "/hook"]

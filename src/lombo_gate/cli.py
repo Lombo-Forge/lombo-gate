@@ -60,7 +60,7 @@ def _space(cfg: Config, change: bool, told: set[int]) -> bool:
         return False
     free = _free_gb(cfg.space_path)
     now = core.paused(was, free, cfg.min_free_gb, cfg.resume_margin_gb)
-    if now:
+    if now and (not change or not was):  # a live run says it once, when the pause starts
         limit = f"{cfg.min_free_gb:g} GB"
         print(f"Approvals paused: {free:,.0f} GB free at {cfg.space_path} (limit {limit}); every request waits.")
     if change and now != was:
@@ -103,11 +103,11 @@ def run_once(cfg: Config, change: bool) -> int:
                         notify.send(cfg.webhook_url, core.decline_text(who, title, decision.reason))
                 print(f"{'declined' if change else 'would decline'} {label}")
                 continue
-            if decision.action == "hold" and change and r["id"] in told:
-                continue  # logged and alerted in the round that first held it
+            if change and r["id"] in told:
+                continue  # held or left waiting: logged (and alerted) in the round that first did it
             print(f"{'left waiting' if decision.action == 'wait' else 'holding'} {label}")
-            if decision.action == "hold" and change:
-                if cfg.webhook_url:
+            if change:
+                if decision.action == "hold" and cfg.webhook_url:
                     notify.send(cfg.webhook_url, core.alert_text(who, title, decision.reason))
                 still_held.add(r["id"])
         except Exception as e:  # noqa: BLE001  one odd request must not stall the ones behind it
