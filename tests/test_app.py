@@ -194,3 +194,10 @@ def test_notify_posts_json(fake):
     assert '"content": "hello"' in fake.calls[-1]["body"]
     with pytest.raises(notify.NotifyError):
         notify.send("http://127.0.0.1:1/hook", "x", timeout=1)
+
+
+def test_a_held_request_is_logged_once_while_it_stays_held(env, fake, capsys):
+    fake.pending = [tv(2, list(range(1, 9)))]
+    for _ in range(3):
+        assert main(["run"], {**env, **LIVE, "LOMBO_GATE_WEBHOOK_URL": ""}) == 0
+    assert capsys.readouterr().out.count("holding request 2") == 1
