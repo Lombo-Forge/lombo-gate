@@ -103,9 +103,12 @@ def run_once(cfg: Config, change: bool) -> int:
                         notify.send(cfg.webhook_url, core.decline_text(who, title, decision.reason))
                 print(f"{'declined' if change else 'would decline'} {label}")
                 continue
+            if decision.action == "hold" and change and r["id"] in told:
+                continue  # logged and alerted in the round that first held it
             print(f"{'left waiting' if decision.action == 'wait' else 'holding'} {label}")
-            if decision.action == "hold" and change and cfg.webhook_url and r["id"] not in told:
-                notify.send(cfg.webhook_url, core.alert_text(who, title, decision.reason))
+            if decision.action == "hold" and change:
+                if cfg.webhook_url:
+                    notify.send(cfg.webhook_url, core.alert_text(who, title, decision.reason))
                 still_held.add(r["id"])
         except Exception as e:  # noqa: BLE001  one odd request must not stall the ones behind it
             failures += 1

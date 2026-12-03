@@ -90,15 +90,15 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 
 On a throwaway Seerr 3.5.1 with real Sonarr and Radarr it approved and held requests as designed. On the server in use it
 has only run in dry run: for 10 requests its answer matched what happened (it would approve each one that was approved, and it
-held the one show of 6 seasons over the limit of 5). Since 2026-12-01 it runs there for real (0.2.0, not dry run), but it
-has not yet decided a request there.
+held the one show of 6 seasons over the limit of 5). Since 2026-12-01 it runs there for real (0.2.0, not dry run). On 2026-12-03 it declined a request for a show on
+the TV block list and held an NC-17 film on the content rules, and both Discord alerts arrived. It has not yet approved a
+request there.
 
-- Approving, holding and declining for real on a server in use.
+- Approving for real on a server in use.
 - 4K requests and Seerr versions other than 3.5.1.
 - The content rules and the low-space pause (added in 0.2.0) are tested against the fake servers, with trimmed real
-  Seerr title details as fixtures; the same rules decide requests on a server in use, in the app they come from. Declining
-  (`POST /api/v1/request/{id}/decline`, no body) is the call that app makes on a server in use; this app has not made it
-  against a throwaway Seerr.
+  Seerr title details as fixtures; the same rules decide requests on a server in use, in the app they come from. The decline call
+  (`POST /api/v1/request/{id}/decline`, no body) has worked on that server.
 
 ## FAQ
 
