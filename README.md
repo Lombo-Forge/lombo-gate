@@ -28,6 +28,7 @@ left waiting request 43 (Kim, TMDB 603): 4K requests are the admin's to approve
 - [Install in a minute](#install-in-a-minute)
 - [Commands](#commands)
 - [Settings](#settings)
+- [What stays the same in 1.x](#what-stays-the-same-in-1x)
 - [What is not verified](#what-is-not-verified)
 - [FAQ](#faq)
 - [Contributing and licence](#contributing-and-licence)
@@ -85,6 +86,11 @@ The size is a rough guess: episodes x episode length x the preferred size per mi
 ## Settings
 
 Everything is an environment variable, listed with defaults in [.env.example](.env.example).
+
+## What stays the same in 1.x
+
+The command names and their options, the `LOMBO_GATE_*` setting names and what they mean will not change in 1.x. New commands, settings and fields can be added, and a new setting has a default that
+keeps the old behaviour. Something that has to go is named in the release notes of the release before it is removed.
 
 ## What is not verified
 
