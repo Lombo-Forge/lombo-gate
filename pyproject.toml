@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lombo-gate"
-version = "1.0.1"
+version = "1.0.2"
 description = "Approves small Seerr requests by itself and holds big ones for the admin."
 readme = "README.md"
 requires-python = ">=3.12"
