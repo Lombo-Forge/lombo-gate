@@ -9,4 +9,4 @@ works with.
 ## Credits
 
 - Cinzel (type for the banner and icon artwork): SIL Open Font License 1.1.
-- Talks to Seerr and Sonarr over their HTTP APIs, as documented by those projects. No code from them is included.
+- Talks to Seerr (MIT) and Sonarr (GPL-3.0) over their HTTP APIs, as documented by those projects. No code from them is included.
