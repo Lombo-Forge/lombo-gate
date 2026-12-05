@@ -13,8 +13,6 @@
 
 Approves small [Seerr](https://github.com/seerr-team/seerr) requests by itself and holds big TV requests for you (movies are not size-checked). Nobody waits for you to approve one season, and twenty seasons do not start downloading without you.
 
-> **Status: early.** It has approved and held requests on a throwaway Seerr and Sonarr, and has run in dry run only on a server in use. The unit tests use fake Seerr and Sonarr servers (Sonarr 4's default quality sizes were checked on a real one). Keep it in dry-run mode until `plan` shows what you expect.
-
 ```text
 $ lombo-gate plan
 would approve request 41 (Alex, Short Show): 1 season(s), about 25 GB
@@ -29,7 +27,7 @@ left waiting request 43 (Kim, TMDB 603): 4K requests are the admin's to approve
 - [Commands](#commands)
 - [Settings](#settings)
 - [What stays the same in 1.x](#what-stays-the-same-in-1x)
-- [What is not verified](#what-is-not-verified)
+- [Known limits](#known-limits)
 - [FAQ](#faq)
 - [Go further](#go-further)
 - [Contributing and licence](#contributing-and-licence)
@@ -93,19 +91,14 @@ Everything is an environment variable, listed with defaults in [.env.example](.e
 The command names and their options, the `LOMBO_GATE_*` setting names and what they mean will not change in 1.x. New commands, settings and fields can be added, and a new setting has a default that
 keeps the old behaviour. Something that has to go is named in the release notes of the release before it is removed.
 
-## What is not verified
+## Known limits
 
-On a throwaway Seerr 3.5.1 with real Sonarr and Radarr it approved and held requests as designed. On the server in use it
-has only run in dry run: for 10 requests its answer matched what happened (it would approve each one that was approved, and it
-held the one show of 6 seasons over the limit of 5). Since 2026-12-01 it runs there for real (0.2.0, not dry run). On 2026-12-03 it declined a request for a show on
-the TV block list and held an NC-17 film on the content rules, and both Discord alerts arrived. It has not yet approved a
-request there.
-
-- Approving for real on a server in use.
-- 4K requests and Seerr versions other than 3.5.1.
-- The content rules and the low-space pause (added in 0.2.0) are tested against the fake servers, with trimmed real
-  Seerr title details as fixtures; the same rules decide requests on a server in use, in the app they come from. The decline call
-  (`POST /api/v1/request/{id}/decline`, no body) has worked on that server.
+- **Tested on:** the author's server since December 2026 (Seerr 3.5.1, Sonarr and Radarr): it has declined requests on
+  the TV block list, held an NC-17 film on the content rules, and its Discord alerts arrive. Approving was checked on a
+  throwaway Seerr 3.5.1 with real Sonarr and Radarr, and in dry run on the server it matched the admin's decision on 10
+  requests out of 10.
+- 4K requests and Seerr versions other than 3.5.1 have not been tried.
+- The content rules and the low-space pause are tested against fake servers, using trimmed real Seerr title details.
 
 ## FAQ
 
