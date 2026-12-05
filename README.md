@@ -11,7 +11,7 @@
 
 # LomboGate
 
-Approves small [Seerr](https://github.com/seerr-team/seerr) requests by itself and holds big TV requests for you (movies are not size-checked). Nobody waits for you to approve one season, and twenty seasons do not start downloading without you.
+Approves small [Seerr](https://github.com/seerr-team/seerr) requests by itself and holds big TV requests for you (movies are not size-checked). Nobody waits for you to approve one season, and twenty seasons do not start downloading without you. It can also pause every approval while the media disk is low on space.
 
 ```text
 $ lombo-gate plan
